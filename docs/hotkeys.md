@@ -48,7 +48,6 @@
 |Search messages|<kbd>/</kbd>|
 |Search streams|<kbd>q</kbd>|
 |Search topics in a stream|<kbd>q</kbd>|
-|Search emojis from emoji picker|<kbd>p</kbd>|
 |Submit search and browse results|<kbd>Enter</kbd>|
 |Clear search in current panel|<kbd>Esc</kbd>|
 
@@ -138,6 +137,11 @@
 |View current message in browser|<kbd>v</kbd>|
 |Show/hide full rendered message|<kbd>f</kbd>|
 |Show/hide full raw message|<kbd>r</kbd>|
+
+## Emoji picker (press : to react to a message)
+|Command|Key Combination|
+| :--- | :---: |
+|Go back to the search box from the list of emojis|<kbd>p</kbd>|
 
 ## About menu (press meta ? to view it)
 |Command|Key Combination|

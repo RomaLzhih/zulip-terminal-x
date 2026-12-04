@@ -9,6 +9,7 @@ from urwid import Columns, Pile, SimpleFocusListWalker, Text, Widget
 
 from zulipterminal.api_types import Message
 from zulipterminal.config.keys import (
+    KEY_BINDINGS,
     is_command_key,
     keys_for_command,
     primary_key_for_command,
@@ -1066,6 +1067,32 @@ class TestHelpView:
             "quit" in (" ".join(r) if isinstance(r, tuple) else r).lower()
             for r in matched_rows
         )
+
+    def test_update_help_list_emoji_search_finds_the_reaction_key_first(
+        self, mocker: MockerFixture
+    ) -> None:
+        # Searching the help for how to add an emoji found SEARCH_EMOJIS ('p')
+        # first, under "Searching" - but 'p' only searches inside the emoji
+        # picker, and on a message it goes to the next unread direct message.
+        make_table = mocker.patch.object(
+            self.help_view, "make_table_with_categories", return_value=[]
+        )
+
+        self.help_view.update_help_list(new_text="emoji")
+
+        (filtered_content, _widths), _kwargs = make_table.call_args
+        matches = [
+            (category, help_text)
+            for category, rows in filtered_content
+            for help_text, _keys in rows
+        ]
+        assert matches[0][1] == KEY_BINDINGS["ADD_REACTION"]["help_text"]
+        search_emojis_category = next(
+            category
+            for category, help_text in matches
+            if help_text == KEY_BINDINGS["SEARCH_EMOJIS"]["help_text"]
+        )
+        assert search_emojis_category.startswith("Emoji picker")
 
     def test_update_help_list_no_match_shows_error(
         self, mocker: MockerFixture

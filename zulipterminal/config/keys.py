@@ -266,9 +266,9 @@ KEY_BINDINGS: Dict[str, KeyBinding] = {
     },
     'SEARCH_EMOJIS': {
         'keys': ['p'],
-        'help_text': 'Search emojis from emoji picker',
+        'help_text': 'Go back to the search box from the list of emojis',
         'excluded_from_random_tips': True,
-        'key_category': 'searching',
+        'key_category': 'emoji_picker',
     },
     'EXECUTE_SEARCH': {
         'keys': ['enter'],
@@ -506,7 +506,13 @@ HELP_CATEGORIES = {
         f" to view info of a message)"
     ),
     # Fork: like the two above, keys which only work inside one popup are listed
-    # under it, not under "general" - there, 'c' looked like a global copy key.
+    # under it, not where they read as working anywhere: under "general", 'c'
+    # looked like a global copy key, and under "searching", 'p' looked like the
+    # key to add an emoji (on a message, it goes to the next unread DM).
+    "emoji_picker": (
+        f"Emoji picker (press {KEY_BINDINGS['ADD_REACTION']['keys'][0]}"
+        f" to react to a message)"
+    ),
     "about_menu": f"About menu (press {KEY_BINDINGS['ABOUT']['keys'][0]} to view it)",
     "exception_popup": "Exception popup (shown after an unexpected error)",
 }
