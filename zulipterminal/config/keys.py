@@ -54,6 +54,7 @@ KEY_BINDINGS: Dict[str, KeyBinding] = {
     'COPY_ABOUT_INFO': {
         'keys': ['c'],
         'help_text': 'Copy information from About Menu to clipboard',
+        'excluded_from_random_tips': True,
         'key_category': 'about_menu',
     },
     'COPY_TRACEBACK': {
@@ -470,11 +471,13 @@ KEY_BINDINGS: Dict[str, KeyBinding] = {
     'FULL_RENDERED_MESSAGE': {
         'keys': ['f'],
         'help_text': 'Show/hide full rendered message',
+        'excluded_from_random_tips': True,
         'key_category': 'msg_info',
     },
     'FULL_RAW_MESSAGE': {
         'keys': ['r'],
         'help_text': 'Show/hide full raw message',
+        'excluded_from_random_tips': True,
         'key_category': 'msg_info',
     },
     'NEW_HINT': {

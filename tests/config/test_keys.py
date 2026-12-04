@@ -130,6 +130,23 @@ def test_general_key_means_the_same_outside_the_editor(command: str) -> None:
     assert rebound_by == []
 
 
+@pytest.mark.parametrize(
+    "command",
+    [
+        command
+        for command, binding in keys.KEY_BINDINGS.items()
+        if binding["key_category"]
+        in {"stream_info", "msg_info", "emoji_picker", "about_menu", "exception_popup"}
+    ],
+)
+def test_popup_only_key_is_not_a_random_tip(command: str) -> None:
+    # A random tip is shown in the footer of the main screen, without saying
+    # where its key works, so a key which only works inside one popup reads as
+    # working there: the tip for 'r' (full raw message, in the message
+    # information popup) had a message replied to instead.
+    assert keys.KEY_BINDINGS[command] not in keys.commands_for_random_tips()
+
+
 def test_updated_urwid_command_map() -> None:
     urwid_to_zt_mapping = {v: k for k, v in keys.ZT_TO_URWID_CMD_MAPPING.items()}
     # Check if keys in command map are actually the ones in KEY_BINDINGS
